@@ -26,3 +26,28 @@ The spectrum guides the choice of cutoff. Most of the energy is at low frequenci
 - Zeroing frequencies creates a very sharp cutoff, which can cause slight ringing around sudden sounds. A smoother filter, such as a Butterworth filter, would reduce this.
 - Noise below 1,500 Hz stays in the recording because it overlaps with the roar.
 - The improvement is shown through plots and audio, not with a measure such as signal-to-noise ratio.
+
+## Running it
+
+```bash
+git clone https://github.com/josephforson285/signal_processing.git
+cd signal_processing
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+jupyter notebook notebooks/lowpass_filter.ipynb
+```
+
+Run the notebook from the `notebooks/` folder, which Jupyter does by default, so that it can find the audio. To try another sound, change `infile_wav` (the chimpanzee recording is ready to use) and adjust `cutoff_hz` to suit its spectrum.
+
+`scripts/stereo_to_mono.py` prepares new recordings: it averages the stereo channels into one and keeps the first 20 seconds. Set `infile_wav` at the top of the script and run it from the folder containing your file. The original stereo recordings are not included.
+
+## Repository
+
+```
+├── notebooks/lowpass_filter.ipynb   the full analysis, with saved plots
+├── scripts/stereo_to_mono.py        converts and shortens recordings
+├── data/                            mono lion and chimpanzee recordings
+├── output/                          filtered lion recording
+├── figures/                         plots used in this README
+└── requirements.txt
+```
