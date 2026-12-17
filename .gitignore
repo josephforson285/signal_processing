@@ -1,0 +1,7 @@
+# unfiltered copy written by the notebook
+output/*_x.wav
+
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
